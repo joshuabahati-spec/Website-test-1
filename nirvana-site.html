@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nirvana Restaurant & Cafe · Bukoto, Kampala</title>
+<meta name="description" content="Indian-style thalis, biryani, curries and more in Bukoto, Kampala. Dine in, takeaway or delivery. Open daily 8 AM to 11 PM.">
+<meta name="theme-color" content="#4a1420">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2a120c; --maroon:#4a1420; --maroon2:#35101a; --chili:#c8402a;
+  --saffron:#f2a21c; --cream:#fbf3e4; --sand:#f1e2c6; --leaf:#2f6b4f; --muted:#7a5e50;
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.08;font-weight:800;letter-spacing:-.01em}
+a{color:inherit}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--chili);margin-bottom:10px}
+h2{font-size:clamp(30px,7vw,46px);margin-bottom:12px}
+.lead{color:var(--muted);max-width:560px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(74,20,32,.96);backdrop-filter:blur(8px);color:var(--cream)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Fraunces',serif;font-weight:800;font-size:22px}
+.logo svg{width:28px;height:28px}
+nav{display:none;gap:26px;font-size:15px;font-weight:500}
+nav a{text-decoration:none;opacity:.85}
+nav a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:700 15px 'DM Sans',sans-serif;text-decoration:none;padding:13px 22px;border-radius:999px;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn-saffron{background:var(--saffron);color:var(--ink);box-shadow:0 6px 18px rgba(242,162,28,.35)}
+.btn-ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1.5px rgba(251,243,228,.45)}
+.btn-dark{background:var(--maroon);color:var(--cream)}
+.btn-sm{padding:9px 16px;font-size:14px}
+@media(min-width:760px){nav{display:flex}}
+
+/* hero */
+.hero{background:radial-gradient(1200px 500px at 80% -10%,#7a2230 0%,transparent 60%),var(--maroon);color:var(--cream);padding:40px 0 70px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;gap:28px;align-items:center}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1.1fr .9fr}}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(251,243,228,.1);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:500;margin:0 8px 10px 0}
+.dot{width:9px;height:9px;border-radius:50%;background:#888}
+.dot.open{background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.25);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(74,222,128,0)}}
+.hero h1{font-size:clamp(44px,11.5vw,84px);margin:14px 0 16px}
+.hero h1 em{font-style:normal;color:var(--saffron)}
+.hero p{font-size:18px;opacity:.85;max-width:480px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.plate{width:min(88vw,430px);margin:0 auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.plate .spin{transform-box:fill-box;transform-origin:center;animation:spin 90s linear infinite}
+.steam path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;opacity:0;animation:steam 4s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:1.3s}.steam path:nth-child(3){animation-delay:2.6s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes steam{0%{opacity:0;transform:translateY(10px)}30%{opacity:.55}100%{opacity:0;transform:translateY(-26px)}}
+
+/* marquee */
+.marquee{background:var(--saffron);color:var(--ink);overflow:hidden;white-space:nowrap;font-family:'Fraunces',serif;font-weight:800;font-size:20px;padding:14px 0;border-block:3px solid var(--ink)}
+.marquee div{display:inline-block;animation:slide 32s linear infinite}
+.marquee span{margin:0 18px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* offers */
+.offers{display:grid;gap:16px;margin-top:28px}
+@media(min-width:760px){.offers{grid-template-columns:1fr 1fr}}
+.offer{border-radius:var(--r);padding:26px;position:relative;overflow:hidden}
+.offer.a{background:var(--maroon);color:var(--cream)}
+.offer.b{background:var(--sand)}
+.offer h3{font-size:26px;margin:6px 0 8px}
+.offer .big{font-family:'Fraunces',serif;font-size:44px;font-weight:800;color:var(--saffron)}
+.offer.b .big{color:var(--chili)}
+.offer small{display:block;margin-top:10px;opacity:.7;font-size:13px}
+
+/* menu */
+#menu{background:#fff}
+.tools{position:sticky;top:60px;z-index:30;background:#fff;padding:14px 0 12px;margin-top:18px;border-bottom:1px solid #eee}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:0;cursor:pointer;font:600 14px 'DM Sans',sans-serif;padding:9px 16px;border-radius:999px;background:var(--sand);color:var(--ink);transition:.15s}
+.chip[aria-pressed=true]{background:var(--maroon);color:var(--cream)}
+.row2{display:flex;gap:10px;align-items:center;margin-top:10px}
+.search{flex:1;min-width:0;border:1.5px solid #e6d9bf;border-radius:999px;padding:10px 16px;font:500 15px 'DM Sans',sans-serif;background:var(--cream);color:var(--ink)}
+.search:focus{outline:2px solid var(--saffron);border-color:transparent}
+.veg{flex:none;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer;user-select:none}
+.veg input{accent-color:var(--leaf);width:18px;height:18px}
+.grid{display:grid;gap:14px;margin-top:22px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--cream);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:8px;border:1.5px solid transparent;transition:.2s}
+.card.on{border-color:var(--chili);background:#fff5ea}
+.card .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card h3{font-size:21px}
+.card p{color:var(--muted);font-size:15px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #e6d9bf}
+.tag.v{background:#e3f2e9;color:var(--leaf);box-shadow:none}
+.tag.s{background:#fde6df;color:var(--chili);box-shadow:none}
+.tag.h{background:var(--saffron);box-shadow:none}
+.add{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--maroon);color:var(--cream);font-size:22px;line-height:1;cursor:pointer;transition:.15s}
+.card.on .add{background:var(--chili);transform:rotate(45deg)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px 0}
+.note{margin-top:22px;font-size:14px;color:var(--muted);background:var(--cream);border-radius:14px;padding:14px 16px}
+
+/* basket */
+#basket{position:fixed;left:12px;right:12px;bottom:14px;z-index:60;max-width:520px;margin:0 auto;background:var(--ink);color:var(--cream);border-radius:20px;padding:12px 12px 12px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 14px 40px rgba(0,0,0,.35);transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+#basket.show{transform:none}
+#basket b{font-family:'Fraunces',serif;font-size:18px}
+#basket small{display:block;opacity:.65;font-size:12px}
+
+/* experience */
+.feat{display:grid;gap:14px;margin-top:28px}
+@media(min-width:700px){.feat{grid-template-columns:repeat(3,1fr)}}
+.f{background:#fff;border-radius:var(--r);padding:24px;box-shadow:0 1px 0 #ecdcbc}
+.f .ic{width:46px;height:46px;border-radius:14px;background:var(--sand);display:grid;place-items:center;font-size:23px;margin-bottom:14px}
+.f h3{font-size:20px;margin-bottom:6px}
+.f p{color:var(--muted);font-size:15px}
+
+/* visit */
+#visit{background:var(--maroon);color:var(--cream)}
+#visit .eyebrow{color:var(--saffron)}
+.vgrid{display:grid;gap:26px;margin-top:26px}
+@media(min-width:800px){.vgrid{grid-template-columns:1fr 1fr}}
+.box{background:var(--maroon2);border-radius:var(--r);padding:26px}
+.box h3{font-size:24px;margin-bottom:14px}
+.box p{opacity:.85;margin-bottom:10px}
+.days{display:flex;gap:6px;margin:14px 0}
+.days span{flex:1;text-align:center;padding:9px 0;border-radius:12px;background:rgba(251,243,228,.08);font-weight:700;font-size:13px}
+.days span.today{background:var(--saffron);color:var(--ink)}
+form{display:grid;gap:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75;display:grid;gap:6px}
+input,select{font:500 16px 'DM Sans',sans-serif;border:0;border-radius:12px;padding:13px 14px;background:rgba(251,243,228,.1);color:var(--cream);width:100%;color-scheme:dark}
+input::placeholder{color:rgba(251,243,228,.4)}
+input:focus,select:focus{outline:2px solid var(--saffron)}
+option{color:#000}
+
+footer{background:var(--maroon2);color:rgba(251,243,228,.6);text-align:center;font-size:13px;padding:30px 20px 100px}
+footer b{color:var(--cream)}
+
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Nirvana home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><g fill="#f2a21c"><path d="M16 4c3 4 3 9 0 13-3-4-3-9 0-13z"/><path d="M7 10c4 1 7 4 8 8-4 0-7-3-8-8z" opacity=".85"/><path d="M25 10c-4 1-7 4-8 8 4 0 7-3 8-8z" opacity=".85"/><path d="M3 18c5-1 9 1 12 5-5 2-10 0-12-5z" opacity=".65"/><path d="M29 18c-5-1-9 1-12 5 5 2 10 0 12-5z" opacity=".65"/></g></svg>
+      Nirvana
+    </a>
+    <nav><a href="#menu">Menu</a><a href="#experience">Experience</a><a href="#visit">Visit &amp; Book</a></nav>
+    <a class="btn btn-saffron btn-sm" href="tel:+256741002272">Call</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="pill"><i class="dot" id="dot"></i><span id="openText">Checking hours…</span></span>
+      <span class="pill">★ 4.4 on Google · 351 reviews</span>
+      <h1>A little bliss, <em>served hot.</em></h1>
+      <p>Thalis, biryani, curries and fresh naan in the heart of Bukoto. Dine in, take it home, or have it delivered.</p>
+      <div class="cta">
+        <a class="btn btn-saffron" href="#menu">Explore the menu</a>
+        <a class="btn btn-ghost" href="#visit">Book a table</a>
+      </div>
+    </div>
+
+    <svg class="plate" viewBox="0 0 400 400" role="img" aria-label="Illustration of a thali plate with small bowls of curry, dal, raita and rice">
+      <defs>
+        <radialGradient id="pl" cx="40%" cy="35%"><stop offset="0" stop-color="#fff7e6"/><stop offset="1" stop-color="#e8d3a6"/></radialGradient>
+      </defs>
+      <g class="spin">
+        <circle cx="200" cy="200" r="192" fill="#c9a24f"/>
+        <circle cx="200" cy="200" r="184" fill="url(#pl)"/>
+        <circle cx="200" cy="200" r="172" fill="none" stroke="#c9a24f" stroke-width="2" stroke-dasharray="3 7"/>
+        <g id="bowls">
+          <g><circle cx="308" cy="200" r="45" fill="#d8cdb4"/><circle cx="308" cy="200" r="37" fill="#d4542a"/><ellipse cx="298" cy="188" rx="14" ry="7" fill="#fff" opacity=".25"/></g>
+          <g><circle cx="254" cy="293.5" r="45" fill="#d8cdb4"/><circle cx="254" cy="293.5" r="37" fill="#e9a23b"/><ellipse cx="244" cy="281" rx="14" ry="7" fill="#fff" opacity=".25"/></g>
+          <g><circle cx="146" cy="293.5" r="45" fill="#d8cdb4"/><circle cx="146" cy="293.5" r="37" fill="#c9962a"/><ellipse cx="136" cy="281" rx="14" ry="7" fill="#fff" opacity=".25"/></g>
+          <g><circle cx="92" cy="200" r="45" fill="#d8cdb4"/><circle cx="92" cy="200" r="37" fill="#f6f1e6"/><ellipse cx="82" cy="188" rx="14" ry="7" fill="#fff" opacity=".6"/></g>
+          <g><circle cx="146" cy="106.5" r="45" fill="#d8cdb4"/><circle cx="146" cy="106.5" r="37" fill="#4f7a3c"/><ellipse cx="136" cy="94" rx="14" ry="7" fill="#fff" opacity=".2"/></g>
+          <g><circle cx="254" cy="106.5" r="45" fill="#d8cdb4"/><circle cx="254" cy="106.5" r="37" fill="#a3262a"/><ellipse cx="244" cy="94" rx="14" ry="7" fill="#fff" opacity=".2"/></g>
+        </g>
+        <circle cx="200" cy="200" r="53" fill="#fffaf0" stroke="#e5d8bd" stroke-width="3"/>
+        <g fill="#efe4cc"><circle cx="185" cy="190" r="4"/><circle cx="205" cy="182" r="4"/><circle cx="218" cy="200" r="4"/><circle cx="195" cy="212" r="4"/><circle cx="178" cy="206" r="4"/><circle cx="210" cy="218" r="4"/><circle cx="200" cy="198" r="4"/></g>
+      </g>
+      <g class="steam" transform="translate(200 120)"><path d="M-14 0c-8-10 8-16 0-28"/><path d="M0 0c-8-10 8-16 0-28"/><path d="M14 0c-8-10 8-16 0-28"/></g>
+    </svg>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+
+<section>
+  <div class="wrap rv">
+    <div class="eyebrow">Good to know</div>
+    <h2>Big meals, bigger smiles.</h2>
+    <div class="offers">
+      <div class="offer a">
+        <div class="eyebrow" style="color:var(--saffron)">Every big meal</div>
+        <h3>Comes with a big glass of juice</h3>
+        <p>Pick any dish from the Big Meals range and the juice is on the house.</p>
+      </div>
+      <div class="offer b">
+        <div class="eyebrow">Pizza deal</div>
+        <div class="big">UGX 24,000</div>
+        <h3>Large pizza + big glass of juice</h3>
+        <small>Promo seen on the restaurant's social media. Ask the team to confirm it's still running.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">The menu</div>
+      <h2>Pick your plate.</h2>
+      <p class="lead">Tap the + on anything you fancy and send your picks to the restaurant in one text.</p>
+    </div>
+    <div class="tools">
+      <div class="chips" id="chips"></div>
+      <div class="row2">
+        <input class="search" id="q" type="search" placeholder="Search dishes…" aria-label="Search dishes">
+        <label class="veg"><input type="checkbox" id="vegOnly"> Veg only</label>
+      </div>
+    </div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <p class="note">Highlights shown here. The full menu has many more dishes, including curries, naan and continental plates. Ask the team about today's specials and prices.</p>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">The experience</div>
+      <h2>Come hungry. Stay a while.</h2>
+      <p class="lead">Relaxed, roomy and easy on everyone, from toddlers to big groups.</p>
+    </div>
+    <div class="feat">
+      <div class="f rv"><div class="ic">👶</div><h3>Family friendly</h3><p>High chairs with seatbelts for the little ones, and plates that suit every age.</p></div>
+      <div class="f rv"><div class="ic">☕</div><h3>Quiet &amp; spacious</h3><p>A calm space with coffee and parking close by. Good for dinner, a catch-up or a laptop session.</p></div>
+      <div class="f rv"><div class="ic">🥡</div><h3>Takeaway &amp; delivery</h3><p>Meals packed carefully and sent out warm, so the table can be your sofa.</p></div>
+      <div class="f rv"><div class="ic">🌿</div><h3>Every diet</h3><p>Halal food, plus vegetarian and vegan options on the menu.</p></div>
+      <div class="f rv"><div class="ic">🥂</div><h3>Drinks &amp; cocktails</h3><p>Fresh juice, Lipton tea, coffee, beer, wine and cocktails.</p></div>
+      <div class="f rv"><div class="ic">🎉</div><h3>Groups &amp; events</h3><p>A private dining room for birthdays, team lunches and special occasions.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Visit &amp; book</div>
+      <h2>Your table is waiting.</h2>
+    </div>
+    <div class="vgrid">
+      <div class="box rv">
+        <h3>Find us</h3>
+        <p>📍 1834 Bukoto–Kisaasi Road, Bukoto, Kampala<br><span style="opacity:.7">Near the Bukoto traffic lights</span></p>
+        <p>📞 <a href="tel:+256741002272">+256 741 002272</a></p>
+        <p style="margin-top:18px"><b>Open every day, 8 AM – 11 PM</b></p>
+        <div class="days" id="days"></div>
+        <a class="btn btn-saffron" href="https://www.google.com/maps/dir/?api=1&destination=0.35118,32.597683" target="_blank" rel="noopener">Get directions</a>
+      </div>
+      <div class="box rv">
+        <h3>Request a table</h3>
+        <form id="book">
+          <label>Your name<input id="bn" required placeholder="e.g. Amina" autocomplete="name"></label>
+          <div class="two">
+            <label>Guests<select id="bg"><option>1</option><option>2</option><option selected>4</option><option>6</option><option>8</option><option>10+</option></select></label>
+            <label>Date<input id="bd" type="date" required></label>
+          </div>
+          <label>Time<input id="bt" type="time" value="19:00" required></label>
+          <button class="btn btn-saffron" type="submit">Send request by text</button>
+          <p style="font-size:13px;opacity:.65;margin:0">Opens your messages app with the details filled in. The restaurant confirms by reply.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><b>Nirvana Restaurant &amp; Cafe</b> · Bukoto, Kampala</p>
+  <p style="margin-top:8px">Design concept built from public listings. Not the official website. Menu details and prices should be confirmed with the restaurant.</p>
+</footer>
+
+<div id="basket" role="status">
+  <div><b id="bn2">0 dishes</b><small>Send your picks to the restaurant</small></div>
+  <a class="btn btn-saffron btn-sm" id="send" href="#">Send by text</a>
+</div>
+
+<script>
+const PHONE="+256741002272";
+/* Add or edit dishes here. p = price in UGX (optional, shown when set). */
+const MENU=[
+ {n:"Chicken Lollipop with Fried Rice",c:"big",d:"Indo-Chinese chicken lollipops with fried rice. A Big Meal, so it comes with a big glass of juice.",t:["Big Meal","Spicy"]},
+ {n:"Butter Chicken Thali",c:"thali",d:"Tender chicken in a creamy, balanced sauce, with an assortment of curries, fresh naan, rice and condiments.",t:["Signature"]},
+ {n:"Paneer Thali",c:"thali",d:"Well-seasoned paneer with curries, freshly baked naan, rice and condiments.",t:["Veg","Signature"]},
+ {n:"Biryani",c:"rice",d:"Fragrant, spiced basmati rice, layered and slow-cooked.",t:[]},
+ {n:"Chicken Pulao",c:"rice",d:"Aromatic rice cooked with chicken and whole spices. Gentle, comforting, satisfying.",t:[]},
+ {n:"Schezwan Fried Rice",c:"rice",d:"Wok-tossed rice with a fiery schezwan kick.",t:["Spicy"]},
+ {n:"Dal Khichdi",c:"rice",d:"Lentils and rice cooked together into a warm, mildly spiced comfort bowl.",t:["Veg"]},
+ {n:"Fish Soup",c:"soup",d:"A hearty bowl of fish soup, lovely with posho and potatoes on the side.",t:["Local favourite"]},
+ {n:"Large Pizza + Big Juice",c:"pizza",d:"Any large pizza with a big glass of juice. Promo price UGX 24,000. Confirm availability with the team.",t:["Deal"],p:24000},
+ {n:"Lipton Tea",c:"drinks",d:"The classic way to finish a meal.",t:["Veg"]},
+ {n:"Fresh Juice",c:"drinks",d:"Big, cold glasses. Free with every Big Meal.",t:["Veg"]},
+ {n:"Coffee",c:"drinks",d:"Freshly made, for a slow morning or a work session.",t:["Veg"]},
+ {n:"Cocktails, Beer & Wine",c:"drinks",d:"A full bar for dinners, celebrations and late nights.",t:[]}
+];
+const CATS=[["all","All"],["big","Big Meals"],["thali","Thalis"],["rice","Rice"],["soup","Soup"],["pizza","Pizza"],["drinks","Drinks"]];
+let cat="all",picked=new Set();
+const $=id=>document.getElementById(id);
+
+/* marquee */
+$("mq").innerHTML=(()=>{const s=MENU.filter(m=>m.c!=="drinks").map(m=>"<span>"+m.n+"</span><span>✦</span>").join("");return s+s})();
+
+/* chips */
+$("chips").innerHTML=CATS.map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${k==="all"}">${l}</button>`).join("");
+$("chips").addEventListener("click",e=>{
+  const b=e.target.closest(".chip");if(!b)return;
+  cat=b.dataset.k;
+  document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.k===cat));
+  render();
+});
+$("q").addEventListener("input",render);
+$("vegOnly").addEventListener("change",render);
+
+function tagHtml(t){
+  const cls=t==="Veg"?"v":t==="Spicy"?"s":(t==="Deal"||t==="Signature")?"h":"";
+  return `<span class="tag ${cls}">${t}</span>`;
+}
+function render(){
+  const q=$("q").value.trim().toLowerCase(),v=$("vegOnly").checked;
+  const list=MENU.filter(m=>(cat==="all"||m.c===cat)&&(!v||m.t.includes("Veg"))&&(!q||(m.n+" "+m.d).toLowerCase().includes(q)));
+  $("grid").innerHTML=list.length?list.map(m=>{
+    const i=MENU.indexOf(m);
+    return `<div class="card ${picked.has(i)?"on":""}">
+      <div class="top"><h3>${m.n}</h3><button class="add" data-i="${i}" aria-label="${picked.has(i)?"Remove":"Add"} ${m.n}">+</button></div>
+      <p>${m.d}</p><div class="tags">${m.t.map(tagHtml).join("")}</div></div>`;
+  }).join(""):`<div class="empty">Nothing matches that. Try another word or clear the filters.</div>`;
+}
+$("grid").addEventListener("click",e=>{
+  const b=e.target.closest(".add");if(!b)return;
+  const i=+b.dataset.i;picked.has(i)?picked.delete(i):picked.add(i);
+  render();basket();
+});
+function basket(){
+  const n=picked.size;
+  $("bn2").textContent=n+(n===1?" dish":" dishes");
+  $("basket").classList.toggle("show",n>0);
+  const lines=[...picked].map(i=>"- "+MENU[i].n).join("\n");
+  const body="Hello Nirvana! I'd like to order:\n"+lines+"\n\nThank you.";
+  $("send").href="sms:"+PHONE+"?body="+encodeURIComponent(body);
+}
+render();
+
+/* open now + days (Kampala time) */
+(function(){
+  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Kampala",hour:"numeric",hour12:false,weekday:"short"}).formatToParts(new Date());
+  const h=+parts.find(p=>p.type==="hour").value%24,wd=parts.find(p=>p.type==="weekday").value;
+  const open=h>=8&&h<23;
+  $("dot").classList.toggle("open",open);
+  $("openText").textContent=open?"Open now · until 11 PM":"Closed now · opens 8 AM";
+  const names=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  $("days").innerHTML=names.map(d=>`<span class="${d===wd?"today":""}">${d}</span>`).join("");
+})();
+
+/* booking */
+const bd=$("bd");const t=new Date();bd.min=t.toISOString().slice(0,10);bd.value=bd.min;
+$("book").addEventListener("submit",e=>{
+  e.preventDefault();
+  const msg=`Hello Nirvana! Table request: ${$("bn").value}, ${$("bg").value} guests, ${bd.value} at ${$("bt").value}. Please confirm. Thank you!`;
+  location.href="sms:"+PHONE+"?body="+encodeURIComponent(msg);
+});
+
+/* reveal on scroll */
+if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
+  document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+}else{document.querySelectorAll(".rv").forEach(el=>el.classList.add("in"))}
+</script>
+</body>
+</html>
